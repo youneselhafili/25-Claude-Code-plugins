@@ -113,17 +113,42 @@ Scopes, updates and marketplaces are explained in the [Claude Code guide](../../
 
 ## Claude Desktop
 
-Install it in the terminal as shown above, at user scope, and the **Code** tab's local sessions use it too. You can also click **+ > Add plugins** (or **Plugins > Browse plugins**) in the Code tab. Add its marketplace first.
+**Works in: Code tab; partly in chat.** All install steps below are for Windows.
 
-See the [Claude Desktop guide](../../docs/claude-desktop-guide.md) for the difference between the Code tab, chat and Cowork.
+| Needs | |
+|---|---|
+| **MCP server** | None |
+| **Dependencies** | Node.js for the hooks |
+| **Account or API key** | None |
+
+### Code tab
+
+1. In PowerShell, run the two commands. They need the [terminal version of Claude Code](../../docs/installation.md#claude-code):
+
+   ```powershell
+   claude plugin marketplace add DietrichGebert/ponytail
+   claude plugin install ponytail@ponytail
+   ```
+
+2. In Claude Desktop, open **Code** and start a new local session. The app reads the same settings.
+
+### Chat
+
+Chat loads the skills, so you can ask for a Ponytail review of code you paste. The always-on mode does not work there, because it is a hook.
+
+1. In Claude Desktop, open **Plugins** in the sidebar (or **Customize > Plugins**).
+2. Select **Add > Add marketplace** and enter `DietrichGebert/ponytail`.
+3. Select **ponytail**, then **Add**.
+
+See the [Claude Desktop guide](../../docs/claude-desktop-guide.md) for how chat and the Code tab differ, and for [how this was tested](../../docs/claude-desktop-guide.md#how-this-was-tested).
 
 ## Compatibility
 
 | Where | Works? |
 |---|---|
 | Claude Code CLI | Yes. Install command tested on 23 December 2026 |
-| Claude Desktop, Code tab | Yes, in local and SSH sessions. Not in WSL sessions |
-| Claude Desktop, chat | Partly: skills load; hooks are ignored |
+| Claude Desktop, Code tab | Yes, in local sessions on Windows. Not in WSL sessions |
+| Claude Desktop, chat | Partly. See [Chat](#chat) |
 | Cowork | Loads |
 
 ## Troubleshooting

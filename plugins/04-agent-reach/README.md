@@ -9,7 +9,7 @@
 | **Licence** | MIT |
 | **Repository** | <https://github.com/Panniantong/Agent-Reach> |
 | **Plugin ID** | None: uses its own installer |
-| **Version checked** | installer URL checked, not installed, 23 December 2026 |
+| **Version checked** | 1.6.3, 23 December 2026 |
 | **Tokens added to every session** | not measured |
 
 ## Original description
@@ -115,19 +115,33 @@ agent-reach update
 
 ## Claude Desktop
 
-In the **Code** tab, send the same install message as in Claude Code. The program needs a session that can run commands on your computer.
+**Works in: Code tab only.** All install steps below are for Windows.
 
-For chat, the author offers the paid hosted service through a custom connector with the URL `https://agent-reach.ai/mcp/`. That is not the free tool described here.
+| Needs | |
+|---|---|
+| **MCP server** | None |
+| **Dependencies** | `uv`, installed by Claude if missing |
+| **Account or API key** | None for the default channels; a login for Reddit, X or Instagram |
 
-See the [Claude Desktop guide](../../docs/claude-desktop-guide.md) for the difference between the Code tab, chat and Cowork.
+### Code tab
+
+1. Open **Code** and start a local session in a folder on your computer.
+2. Send the install message from [Installation](#installation-claude-code) and approve the commands.
+3. Start a new session.
+
+### Chat
+
+**Not supported.** It is a program on your computer, and chat cannot run it. The author's paid cloud service at `https://agent-reach.ai/mcp/` is a different product.
+
+See the [Claude Desktop guide](../../docs/claude-desktop-guide.md) for how chat and the Code tab differ, and for [how this was tested](../../docs/claude-desktop-guide.md#how-this-was-tested).
 
 ## Compatibility
 
 | Where | Works? |
 |---|---|
-| Claude Code CLI | Yes, documented by the author |
-| Claude Desktop, Code tab | Expected to work in a local session, because it only needs terminal commands. Not tested |
-| Claude Desktop, chat | Not the free tool. The author's paid cloud service connects as a custom connector |
+| Claude Code CLI | Yes. Installer tested on 23 December 2026, version 1.6.3 |
+| Claude Desktop, Code tab | Yes, in local sessions on Windows. Not in WSL sessions |
+| Claude Desktop, chat | No. See [Chat](#chat) |
 | Cowork | The author lists Cowork under the cloud service only |
 
 ## Troubleshooting

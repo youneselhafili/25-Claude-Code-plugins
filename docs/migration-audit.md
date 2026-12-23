@@ -52,7 +52,7 @@ Tested on Windows 11 with Claude Code 2.1.357, in a separate configuration folde
 | 1 | [Ponytail](../plugins/01-ponytail/README.md) | `ponytail@ponytail`: installed successfully | Migrated and enriched |
 | 2 | [Unslop](../plugins/02-unslop/README.md) | `unslop@heydamir`: installed successfully | Migrated and enriched |
 | 3 | [Elephant Goldfish](../plugins/03-elephant-goldfish/README.md) | `egm@egm`: installed successfully | Migrated and enriched |
-| 4 | [Agent Reach](../plugins/04-agent-reach/README.md) | Install message kept; both download links respond. Not installed | Migrated and enriched |
+| 4 | [Agent Reach](../plugins/04-agent-reach/README.md) | Installed with its own installer, version 1.6.3, in a separate home folder | Migrated and enriched |
 | 5 | [Claude Code Setup](../plugins/05-claude-code-setup/README.md) | `claude-code-setup@claude-plugins-official`: installed successfully | Migrated and enriched |
 | 6 | [Frontend Design](../plugins/06-frontend-design/README.md) | `frontend-design@claude-plugins-official`: installed successfully | Migrated and enriched |
 | 7 | [Figma](../plugins/07-figma/README.md) | `figma@claude-plugins-official`: installed successfully | Migrated and enriched |
@@ -101,7 +101,7 @@ Not applicable: the source had none. This repository therefore has no `assets` f
 | <https://github.com/figma/mcp-server-guide> | 7. Figma | Works | External reference retained |
 | <https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/> | 7. Figma, What is free and what has a limit | Works | External reference retained |
 | <https://github.com/canva-sdks/canva-skills> | 8. Canva | Works | External reference retained |
-| <https://www.canva.com/help/mcp-agent-setup/> | 8. Canva, What is free and what has a limit | Refuses automated checks (403) | External reference retained |
+| <https://www.canva.com/help/mcp-agent-setup/> | 8. Canva, What is free and what has a limit | Refuses automated checks (403); opens in a browser | External reference retained |
 | <https://github.com/obra/superpowers> | 9. Superpowers | Works | External reference retained |
 | <https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev> | 10. Feature Dev | Works | External reference retained |
 | <https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review> | 11. Code Review | Works | External reference retained |
@@ -143,13 +143,13 @@ The original text was not changed. These points add to it or correct it:
 | Code Review | Keeps only confident problems | Confirmed. The plugin's README describes a score, but its command uses a validation step |
 | Hookify | No Windows note | Its hooks call `python3`, which many Windows computers do not have |
 | Ralph Loop | "You need Git for Windows" | Confirmed. `bash` may also start WSL by mistake; a fix is on its page |
-| GitHub in Claude Desktop | Not covered | Anthropic's and GitHub's instructions disagree. Both are described |
+| GitHub in Claude Desktop | Not covered | Anthropic's and GitHub's instructions disagree about the connector. GitHub's Windows program was tested and is recommended |
 | Firecrawl | No version | The marketplace installs 2.0.0, older than the author's current release |
 
 ## Not verified
 
 - Behavior of each plugin after installation.
-- Services that need an account: Figma, Canva, Firecrawl, GitHub, Notion, Supabase.
-- Plugins in Claude Desktop, chat and Cowork. Those statements come from official documentation.
+- Signing in to Figma, Canva, Context7, Firecrawl, GitHub, Notion and Supabase.
+- The Claude Desktop window, chat and Cowork. The engine of the Code tab and the MCP servers were tested: see [How this was tested](claude-desktop-guide.md#how-this-was-tested).
 - Commands on macOS and Linux. They come from official documentation.
 - Performance figures published by plugin authors.

@@ -104,37 +104,74 @@ Create an issue for the login bug we just found.
 
 ## Claude Desktop
 
-Install it in the terminal as shown above, at user scope, and the **Code** tab's local sessions use it too. You can also click **+ > Add plugins** (or **Plugins > Browse plugins**) in the Code tab.
+**Works in: Chat (as an MCP server) and Code tab.** All install steps below are for Windows.
 
-For chat, Anthropic documents a custom connector with the base URL `https://api.githubcopilot.com/mcp/`; people sign in to GitHub in the browser. GitHub's own guide still says this is not supported and recommends its Docker image. Anthropic's page is specific about this case, so try the connector first.
+| Needs | |
+|---|---|
+| **MCP server** | Remote: `https://api.githubcopilot.com/mcp/` (Code tab). Local: `github-mcp-server` (chat) |
+| **Dependencies** | None for the Code tab; the `github-mcp-server` program for chat |
+| **Account or API key** | Code tab: token in `GITHUB_PERSONAL_ACCESS_TOKEN`. Chat: GitHub sign-in |
 
-GitHub's Docker alternative, for `claude_desktop_config.json`:
+### Code tab
 
-```json
-{
-  "mcpServers": {
-    "github": {
-      "command": "docker",
-      "args": ["run", "-i", "--rm", "-e", "GITHUB_PERSONAL_ACCESS_TOKEN", "ghcr.io/github/github-mcp-server"],
-      "env": {
-        "GITHUB_PERSONAL_ACCESS_TOKEN": "YOUR_GITHUB_PAT"
-      }
-    }
-  }
-}
+Before you start, save your token as shown in [Configuration](#configuration), then restart Claude Desktop.
+
+1. Open **Code** and start a local session in your project folder.
+2. Click **+** next to the prompt box, then **Add plugins** (or **Plugins > Browse plugins**).
+3. Find `github`, install it for your user, and start a new session.
+
+Or run this in PowerShell, if you have the terminal version:
+
+```powershell
+claude plugin install github@claude-plugins-official
 ```
 
-This file stores the token as plain text. Never share or commit it.
+### Chat
 
-See the [Claude Desktop guide](../../docs/claude-desktop-guide.md) for the difference between the Code tab, chat and Cowork.
+GitHub publishes its server as a Windows program. It needs no Docker and no token in a file: it opens a GitHub sign-in page the first time Claude uses it, and again after each restart.
+
+1. Download the program in PowerShell. For an ARM computer, replace `x86_64` with `arm64`:
+
+   ```powershell
+   $dir = "$env:LOCALAPPDATA\Programs\github-mcp-server"
+   New-Item -ItemType Directory -Force $dir | Out-Null
+   Invoke-WebRequest "https://github.com/github/github-mcp-server/releases/latest/download/github-mcp-server_Windows_x86_64.zip" -OutFile "$dir\server.zip" -UseBasicParsing
+   Expand-Archive "$dir\server.zip" $dir -Force
+   & "$dir\github-mcp-server.exe" --version
+   ```
+
+2. In Claude Desktop, open **Settings > Developer > Edit Config**. Keep a copy of the file before you change it:
+
+   ```powershell
+   Copy-Item "$env:APPDATA\Claude\claude_desktop_config.json" "$env:APPDATA\Claude\claude_desktop_config.backup.json"
+   ```
+
+3. Add this entry with your Windows user name in the path. If the file already has `mcpServers`, add only the inner part and keep everything else:
+
+   ```json
+   {
+     "mcpServers": {
+       "github": {
+         "command": "C:\\Users\\YOUR_NAME\\AppData\\Local\\Programs\\github-mcp-server\\github-mcp-server.exe",
+         "args": ["stdio"]
+       }
+     }
+   }
+   ```
+
+4. Quit Claude Desktop completely, from its icon next to the clock too, and open it again.
+
+Anthropic also documents a custom connector with the address `https://api.githubcopilot.com/mcp/`, but GitHub's guide says that this is not supported, so we recommend the program. To let Claude only read a repository in chat, the built-in [GitHub integration](https://claude.com/docs/connectors/github/index) is simpler.
+
+See the [Claude Desktop guide](../../docs/claude-desktop-guide.md) for how chat and the Code tab differ, and for [how this was tested](../../docs/claude-desktop-guide.md#how-this-was-tested).
 
 ## Compatibility
 
 | Where | Works? |
 |---|---|
 | Claude Code CLI | Yes. Install command tested on 23 December 2026 |
-| Claude Desktop, Code tab | Yes, in local and SSH sessions. Not in WSL sessions |
-| Claude Desktop, chat | Yes: the remote server works once you connect it under Connectors |
+| Claude Desktop, Code tab | Yes, in local sessions on Windows. Not in WSL sessions |
+| Claude Desktop, chat | Yes, if you add its MCP server yourself. See [Chat](#chat) |
 | Cowork | Loads; connect the server on the plugin's page |
 
 ## Troubleshooting

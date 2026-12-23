@@ -123,17 +123,41 @@ Operators: `regex_match`, `contains`, `equals`, `not_contains`, `starts_with`, `
 
 ## Claude Desktop
 
-Install it in the terminal as shown above, at user scope, and the **Code** tab's local sessions use it too. You can also click **+ > Add plugins** (or **Plugins > Browse plugins**) in the Code tab.
+**Works in: Code tab only.** All install steps below are for Windows.
 
-See the [Claude Desktop guide](../../docs/claude-desktop-guide.md) for the difference between the Code tab, chat and Cowork.
+| Needs | |
+|---|---|
+| **MCP server** | None |
+| **Dependencies** | Python, available as `python3` |
+| **Account or API key** | None |
+
+### Code tab
+
+Check `python3 --version` first: many Windows computers do not have that name. See [Troubleshooting](#troubleshooting).
+
+1. Open **Code** and start a local session in your project folder.
+2. Click **+** next to the prompt box, then **Add plugins** (or **Plugins > Browse plugins**).
+3. Find `hookify`, install it for your user, and start a new session.
+
+Or run this in PowerShell, if you have the terminal version:
+
+```powershell
+claude plugin install hookify@claude-plugins-official
+```
+
+### Chat
+
+**Not supported.** The rules work through hooks, which chat ignores.
+
+See the [Claude Desktop guide](../../docs/claude-desktop-guide.md) for how chat and the Code tab differ, and for [how this was tested](../../docs/claude-desktop-guide.md#how-this-was-tested).
 
 ## Compatibility
 
 | Where | Works? |
 |---|---|
 | Claude Code CLI | Yes. Install command tested on 23 December 2026 |
-| Claude Desktop, Code tab | Yes, in local and SSH sessions. Not in WSL sessions |
-| Claude Desktop, chat | Partly: skills load; commands load as skills, which Claude applies when they fit; agents are ignored; hooks are ignored |
+| Claude Desktop, Code tab | Yes, in local sessions on Windows. Not in WSL sessions |
+| Claude Desktop, chat | No. See [Chat](#chat) |
 | Cowork | Loads |
 
 ## Troubleshooting

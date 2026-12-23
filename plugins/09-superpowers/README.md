@@ -101,17 +101,42 @@ figure out what went wrong with superpowers in this session
 
 ## Claude Desktop
 
-Install it in the terminal as shown above, at user scope, and the **Code** tab's local sessions use it too. You can also click **+ > Add plugins** (or **Plugins > Browse plugins**) in the Code tab.
+**Works in: Code tab; partly in chat.** All install steps below are for Windows.
 
-See the [Claude Desktop guide](../../docs/claude-desktop-guide.md) for the difference between the Code tab, chat and Cowork.
+| Needs | |
+|---|---|
+| **MCP server** | None |
+| **Dependencies** | Git; Git for Windows recommended |
+| **Account or API key** | None |
+
+### Code tab
+
+1. Open **Code** and start a local session in your project folder.
+2. Click **+** next to the prompt box, then **Add plugins** (or **Plugins > Browse plugins**).
+3. Find `superpowers`, install it for your user, and start a new session.
+
+Or run this in PowerShell, if you have the terminal version:
+
+```powershell
+claude plugin install superpowers@claude-plugins-official
+```
+
+### Chat
+
+The skills load in chat, and brainstorming and planning are useful there. Starting by itself, subagents, worktrees and running tests are not available.
+
+1. In Claude Desktop, open **Plugins** in the sidebar (or **Customize > Plugins**).
+2. Search for **Superpowers** and select **Add**. You can also start from its [marketplace page](https://claude.com/marketplace/plugins/superpowers).
+
+See the [Claude Desktop guide](../../docs/claude-desktop-guide.md) for how chat and the Code tab differ, and for [how this was tested](../../docs/claude-desktop-guide.md#how-this-was-tested).
 
 ## Compatibility
 
 | Where | Works? |
 |---|---|
 | Claude Code CLI | Yes. Install command tested on 23 December 2026 |
-| Claude Desktop, Code tab | Yes, in local and SSH sessions. Not in WSL sessions |
-| Claude Desktop, chat | Partly: skills load; hooks are ignored |
+| Claude Desktop, Code tab | Yes, in local sessions on Windows. Not in WSL sessions |
+| Claude Desktop, chat | Partly. See [Chat](#chat) |
 | Cowork | Loads |
 
 ## Troubleshooting

@@ -18,7 +18,7 @@ Being listed does not guarantee that. A plugin runs with your permissions, so [r
 An MCP server gives Claude tools. A plugin is a package that can include MCP servers, skills, agents and hooks. See the [comparison](claude-desktop-guide.md#plugins-mcp-servers-and-extensions).
 
 **Do they work in Claude Desktop?**
-In the Code tab, yes. In chat, it depends on the plugin: see the [compatibility table](claude-desktop-guide.md#compatibility-of-the-25-plugins).
+In the Code tab, yes. In chat, 9 work fully, 3 work if you add their MCP server, 2 work in part and 11 do not work: see the [compatibility table](claude-desktop-guide.md#compatibility-of-the-25-plugins).
 
 **Do they work in VS Code?**
 Yes. Type `/plugins` in the Claude Code panel. It uses the same settings as the terminal.

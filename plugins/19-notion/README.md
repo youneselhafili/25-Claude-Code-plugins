@@ -92,17 +92,45 @@ The author's documentation writes the prefix with a capital N. Type `/notion` an
 
 ## Claude Desktop
 
-Install it in the terminal as shown above, at user scope, and the **Code** tab's local sessions use it too. You can also click **+ > Add plugins** (or **Plugins > Browse plugins**) in the Code tab.
+**Works in: Chat and Code tab.** All install steps below are for Windows.
 
-See the [Claude Desktop guide](../../docs/claude-desktop-guide.md) for the difference between the Code tab, chat and Cowork.
+| Needs | |
+|---|---|
+| **MCP server** | Remote: `https://mcp.notion.com/mcp` |
+| **Dependencies** | None |
+| **Account or API key** | Notion account |
+
+### Code tab
+
+1. Open **Code** and start a local session in your project folder.
+2. Click **+** next to the prompt box, then **Add plugins** (or **Plugins > Browse plugins**).
+3. Find `notion`, install it for your user, and start a new session.
+4. Sign in to the service when Claude asks.
+
+Or run this in PowerShell, if you have the terminal version:
+
+```powershell
+claude plugin install notion@claude-plugins-official
+```
+
+### Chat
+
+1. In Claude Desktop, open **Customize > Connectors** (or **Plugins**, if the sidebar shows that).
+2. Search for **Notion** and select **Connect to Claude** or **Add**.
+3. Sign in on the page that opens in your browser and approve the access.
+4. In a chat, ask for something that needs Notion.
+
+The connector gives Claude the tools. To add the plugin's skills too, open **Plugins**, search for **Notion** and select **Add** ([marketplace page](https://claude.com/marketplace/plugins/notion)).
+
+See the [Claude Desktop guide](../../docs/claude-desktop-guide.md) for how chat and the Code tab differ, and for [how this was tested](../../docs/claude-desktop-guide.md#how-this-was-tested).
 
 ## Compatibility
 
 | Where | Works? |
 |---|---|
 | Claude Code CLI | Yes. Install command tested on 23 December 2026 |
-| Claude Desktop, Code tab | Yes, in local and SSH sessions. Not in WSL sessions |
-| Claude Desktop, chat | Yes: skills load; commands load as skills, which Claude applies when they fit; the remote server works once you connect it under Connectors |
+| Claude Desktop, Code tab | Yes, in local sessions on Windows. Not in WSL sessions |
+| Claude Desktop, chat | Yes. See [Chat](#chat) |
 | Cowork | Loads; connect the server on the plugin's page |
 
 ## Troubleshooting

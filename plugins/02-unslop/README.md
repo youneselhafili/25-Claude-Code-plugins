@@ -108,17 +108,42 @@ Use `/unslop:unslop` if another skill already has that name.
 
 ## Claude Desktop
 
-Install it in the terminal as shown above, at user scope, and the **Code** tab's local sessions use it too. You can also click **+ > Add plugins** (or **Plugins > Browse plugins**) in the Code tab. Add its marketplace first.
+**Works in: Chat and Code tab.** All install steps below are for Windows.
 
-See the [Claude Desktop guide](../../docs/claude-desktop-guide.md) for the difference between the Code tab, chat and Cowork.
+| Needs | |
+|---|---|
+| **MCP server** | None |
+| **Dependencies** | None. Playwright is optional |
+| **Account or API key** | None |
+
+### Code tab
+
+1. In PowerShell, run the two commands. They need the [terminal version of Claude Code](../../docs/installation.md#claude-code):
+
+   ```powershell
+   claude plugin marketplace add heydamir/unslop
+   claude plugin install unslop@heydamir
+   ```
+
+2. In Claude Desktop, open **Code** and start a new local session. The app reads the same settings.
+
+### Chat
+
+The skill loads in chat. Attach a screenshot or paste the code of your interface. Claude cannot edit your project files from chat.
+
+1. In Claude Desktop, open **Plugins** in the sidebar (or **Customize > Plugins**).
+2. Select **Add > Add marketplace** and enter `heydamir/unslop`.
+3. Select **unslop**, then **Add**.
+
+See the [Claude Desktop guide](../../docs/claude-desktop-guide.md) for how chat and the Code tab differ, and for [how this was tested](../../docs/claude-desktop-guide.md#how-this-was-tested).
 
 ## Compatibility
 
 | Where | Works? |
 |---|---|
 | Claude Code CLI | Yes. Install command tested on 23 December 2026 |
-| Claude Desktop, Code tab | Yes, in local and SSH sessions. Not in WSL sessions |
-| Claude Desktop, chat | Yes: skills load |
+| Claude Desktop, Code tab | Yes, in local sessions on Windows. Not in WSL sessions |
+| Claude Desktop, chat | Yes. See [Chat](#chat) |
 | Cowork | Loads |
 
 ## Troubleshooting

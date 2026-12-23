@@ -118,17 +118,38 @@ Read(//c/Users/<you>/.claude/plugins/cache/egm/egm/*/skills/**)
 
 ## Claude Desktop
 
-Install it in the terminal as shown above, at user scope, and the **Code** tab's local sessions use it too. You can also click **+ > Add plugins** (or **Plugins > Browse plugins**) in the Code tab. Add its marketplace first.
+**Works in: Code tab only.** All install steps below are for Windows.
 
-See the [Claude Desktop guide](../../docs/claude-desktop-guide.md) for the difference between the Code tab, chat and Cowork.
+| Needs | |
+|---|---|
+| **MCP server** | None |
+| **Dependencies** | Claude Code 2.1.271 or later |
+| **Account or API key** | None |
+
+### Code tab
+
+1. In PowerShell, run the two commands. They need the [terminal version of Claude Code](../../docs/installation.md#claude-code):
+
+   ```powershell
+   claude plugin marketplace add google/elephant-goldfish-model
+   claude plugin install egm@egm
+   ```
+
+2. In Claude Desktop, open **Code** and start a new local session. The app reads the same settings.
+
+### Chat
+
+**Not supported.** The skills load, but the method needs fresh agents as reviewers, and chat ignores a plugin's agents. The plugin stops when it cannot create them.
+
+See the [Claude Desktop guide](../../docs/claude-desktop-guide.md) for how chat and the Code tab differ, and for [how this was tested](../../docs/claude-desktop-guide.md#how-this-was-tested).
 
 ## Compatibility
 
 | Where | Works? |
 |---|---|
 | Claude Code CLI | Yes. Install command tested on 23 December 2026 |
-| Claude Desktop, Code tab | Yes, in local and SSH sessions. Not in WSL sessions |
-| Claude Desktop, chat | Partly: skills load; agents are ignored |
+| Claude Desktop, Code tab | Yes, in local sessions on Windows. Not in WSL sessions |
+| Claude Desktop, chat | No. See [Chat](#chat) |
 | Cowork | Loads |
 
 ## Troubleshooting

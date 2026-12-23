@@ -136,7 +136,8 @@ Some plugins overlap:
 
 - One page per plugin: original description, features, requirements, installation, configuration, examples, compatibility, troubleshooting and limits.
 - Original text and later research are kept apart.
-- 24 of the 25 install commands were run successfully on Windows 11 with Claude Code 2.1.357. The other plugin, Agent Reach, has its own installer; we checked its download links but did not install it.
+- All 25 were installed successfully on Windows 11, in a separate test configuration: 24 as plugins, with Claude Code 2.1.357 and with the engine inside Claude Desktop, and Agent Reach with its own installer.
+- A Claude Desktop check for every plugin, with Windows steps.
 
 ## Requirements
 
@@ -201,13 +202,16 @@ Inside a session, `/plugin` opens a panel that does the same. The [Claude Code g
 
 ## Claude Desktop
 
-Claude Desktop has several places that behave differently:
+All 25 plugins are compatible with the **Code** tab, which is Claude Code inside the app. It needs a paid plan. Normal **chat** loads only part of a plugin, so some do not work there:
 
-- **Code tab**: this is Claude Code. It uses the plugins you installed at user scope in the terminal.
-- **Chat**: loads a plugin's skills and commands, but not its hooks, agents or local servers. Add plugins there from the app's **Plugins** page.
-- **MCP servers and desktop extensions**: other ways to give Claude tools. They are not plugins.
+| Works in | Plugins |
+|---|---|
+| Chat and Code tab (9) | [Unslop](plugins/02-unslop/README.md), [Frontend Design](plugins/06-frontend-design/README.md), [Figma](plugins/07-figma/README.md), [Canva](plugins/08-canva/README.md), [Context7](plugins/14-context7/README.md), [Firecrawl](plugins/17-firecrawl/README.md), [Notion](plugins/19-notion/README.md), [Supabase](plugins/20-supabase/README.md), [Skill Creator](plugins/25-skill-creator/README.md) |
+| Code tab, and chat if you add the MCP server yourself (3) | [Playwright](plugins/15-playwright/README.md), [Chrome DevTools](plugins/16-chrome-devtools/README.md), [GitHub](plugins/18-github/README.md) |
+| Code tab, and partly in chat (2) | [Ponytail](plugins/01-ponytail/README.md), [Superpowers](plugins/09-superpowers/README.md) |
+| Code tab only (11) | [Elephant Goldfish](plugins/03-elephant-goldfish/README.md), [Agent Reach](plugins/04-agent-reach/README.md), [Claude Code Setup](plugins/05-claude-code-setup/README.md), [Feature Dev](plugins/10-feature-dev/README.md), [Code Review](plugins/11-code-review/README.md), [Code Simplifier](plugins/12-code-simplifier/README.md), [Security Guidance](plugins/13-security-guidance/README.md), [Commit Commands](plugins/21-commit-commands/README.md), [Hookify](plugins/22-hookify/README.md), [CLAUDE.md Management](plugins/23-claude-md-management/README.md), [Ralph Loop](plugins/24-ralph-loop/README.md) |
 
-The [Claude Desktop guide](docs/claude-desktop-guide.md) explains each one and has a [compatibility table](docs/claude-desktop-guide.md#compatibility-of-the-25-plugins).
+Each plugin's page has the Windows steps. The [full compatibility table](docs/claude-desktop-guide.md#compatibility-of-the-25-plugins) lists MCP servers, dependencies, accounts and test results.
 
 ## Configuration
 
@@ -263,7 +267,7 @@ More in [Troubleshooting](docs/troubleshooting.md).
 
 **Do plugins cost money?** No, but Claude usage and some services do.
 
-**Do they work in Claude Desktop?** In the Code tab, yes. In chat, only some.
+**Do they work in Claude Desktop?** In the Code tab, yes. In chat, [only some](#claude-desktop).
 
 More in the [FAQ](docs/faq.md).
 
